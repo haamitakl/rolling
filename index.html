@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rolling Bahis Hesaplayıcı</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">Bahis Rolling Sistemi</p>
+        <h1>Her kazanç bir sonraki bahsin sermayesi olsun.</h1>
+        <p class="hero-text">
+          Yeni rolling frame açın, oranları ekleyin ve her frame'i kalıcı olarak
+          tarayıcı veritabanında saklayın.
+        </p>
+      </section>
+
+      <section class="calculator-card" aria-label="Rolling hedef hesaplayıcı">
+        <div class="calculator-header">
+          <div>
+            <h2>Rolling Hedef Hesaplayıcı</h2>
+            <p class="panel-text">
+              Başlangıç parası, ortalama oran ve hedef tutara göre ortalama kaç
+              adım gerektiğini hesaplayın.
+            </p>
+          </div>
+        </div>
+
+        <div class="calculator-grid">
+          <label class="calculator-field" for="calcStartAmount">
+            <span>Başlangıç Parası</span>
+            <input
+              id="calcStartAmount"
+              data-calculator-field="startAmount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="100"
+            />
+          </label>
+
+          <label class="calculator-field" for="calcAverageOdds">
+            <span>Ortalama Oran</span>
+            <input
+              id="calcAverageOdds"
+              data-calculator-field="averageOdds"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="1.50"
+            />
+          </label>
+
+          <label class="calculator-field" for="calcTargetAmount">
+            <span>Rolling Sonunda Kazanılacak Tutar</span>
+            <input
+              id="calcTargetAmount"
+              data-calculator-field="targetAmount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="1000"
+            />
+          </label>
+        </div>
+
+        <div class="summary-grid calculator-results">
+          <article class="summary-card">
+            <span>Ortalama Adım</span>
+            <strong id="calcStepCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Tahmini Son Tutar</span>
+            <strong id="calcEstimatedAmount">₺0,00</strong>
+          </article>
+          <article class="summary-card">
+            <span>Tahmini Kar</span>
+            <strong id="calcEstimatedProfit">₺0,00</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div>
+          <h2>Rolling Frame'leri</h2>
+          <p class="panel-text">
+            Kayıtlar otomatik kaydedilir. Sayfayı yenileseniz bile kaldığınız
+            yerden devam edersiniz.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button id="addFrameButton" type="button">Yeni Rolling Başlat</button>
+        </div>
+      </section>
+
+      <section id="framesContainer" class="frames" aria-live="polite"></section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
